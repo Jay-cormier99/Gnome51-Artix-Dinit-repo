@@ -1,0 +1,39 @@
+# GNOME 51 on Artix (dinit)
+
+Updated 2026-12-22. Working in a VM: GDM at boot, GNOME Wayland login, lock and unlock.
+
+Start: Artix dinit + KDE Plasma with SDDM, fully updated. Clone the VM, then `sh setup.sh` and reboot.
+Replayed on a fresh clone on 2026-12-22: setup.sh ran cleanly and the reboot came up in GDM.
+
+## What needed fixing
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Login loops to SDDM | gnome-session-init-worker missing | gnome-session-sysvinit (galaxy) |
+| Daemons get DISPLAY=:0 | start script takes root's X socket | require a socket the user owns |
+| Settings > Users will not unlock | Settings D-Bus-activated outside the session | DBusActivatable=false override |
+| No screen lock under SDDM | GNOME Shell locks only with GDM | use GDM |
+| gdm conflicts with the helper | packaging | repackage without the conflict |
+| GDM: greeter "not preallocated" | GDM has no userdb | create gdm-greeter accounts |
+
+## Maintenance
+
+A newer gnome-session-sysvinit from the repos would bring back the gdm conflict. Check before
+accepting an upgrade, then rerun setup.sh.
+
+## Verified
+
+Login, logout, restart, lock/unlock, user unlock, Files, screen sharing.
+VM limits: no Wi-Fi or Bluetooth hardware, camera fails.
+Not reported: shutdown, suspend.
+
+## Back to SDDM (from a TTY)
+
+    sudo dinitctl --offline disable gdm
+    sudo pacman -S sddm-dinit
+    sudo dinitctl --offline enable sddm
+    sudo reboot
+
+## Next
+
+Full feature checks on the replayed clone, then dinit user services for what gnome-session-start launches, then graninit.

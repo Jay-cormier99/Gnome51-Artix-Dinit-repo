@@ -1,0 +1,58 @@
+#!/bin/sh
+# GNOME 51 + GDM on Artix (dinit). Start from KDE Plasma + SDDM.
+# Run as your normal user. Reboot when it finishes.
+set -eu
+[ "$(id -u)" -ne 0 ] || { echo "Run as your normal user." >&2; exit 1; }
+
+sudo pacman -S --needed base-devel gnome-shell gnome-session gnome-settings-daemon gnome-control-center
+
+# Session helper, repackaged: no gdm conflict, DISPLAY fix built in
+pkg=gnome-session-sysvinit
+v=$(pacman -Si $pkg | awk '/^Version/{print $3}')
+if [ "$(pacman -Q $pkg 2>/dev/null)" != "$pkg $v.1" ]; then
+    sudo pacman -Sw $pkg
+    build=$(mktemp -d)
+    cp "/var/cache/pacman/pkg/$pkg-$v-x86_64.pkg.tar.zst" "$build/"
+    cat > "$build/PKGBUILD" <<PKG
+pkgname=$pkg
+pkgver=${v%-*}
+pkgrel=${v##*-}.1
+arch=(x86_64)
+license=(GPL-2.0-or-later)
+depends=(bash libgcc elogind glib2)
+provides=(gnome-session-leader)
+source=($pkg-$v-x86_64.pkg.tar.zst)
+sha256sums=(SKIP)
+options=(!strip)
+PKG
+    cat >> "$build/PKGBUILD" <<'PKG'
+package() {
+    cp -a "$srcdir/usr" "$pkgdir/"
+    f="$pkgdir/usr/lib/gnome-session-start"
+    sed -i 's|\[ -S "\$_f" \] && export DISPLAY=|[ -S "$_f" ] \&\& [ -O "$_f" ] \&\& export DISPLAY=|' "$f"
+    grep -qF '[ -O "$_f" ] && export DISPLAY=' "$f"
+}
+PKG
+    (cd "$build" && makepkg -si)
+fi
+
+sudo pacman -S --needed gdm
+
+# GDM without userdb needs these accounts to exist
+for u in gdm-greeter gdm-greeter-2 gdm-greeter-3 gdm-greeter-4; do
+    id "$u" >/dev/null 2>&1 ||
+        sudo useradd -r -g gdm -M -d /var/lib/gdm -s /usr/bin/nologin "$u"
+done
+
+# Settings must start inside the login session, or Unlock does nothing
+app=org.gnome.Settings.desktop
+mkdir -p "$HOME/.local/share/applications"
+sed 's/^DBusActivatable=true/DBusActivatable=false/' "/usr/share/applications/$app" \
+    > "$HOME/.local/share/applications/$app"
+
+# Swap display managers at next boot only
+sudo dinitctl --offline disable sddm || true
+sudo pacman -S --needed gdm-dinit
+[ -e /etc/dinit.d/boot.d/gdm ] || sudo dinitctl --offline enable gdm
+
+echo "Done. Reboot."
