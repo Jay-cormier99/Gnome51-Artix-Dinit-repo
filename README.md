@@ -16,6 +16,16 @@ On a fresh Artix dinit + KDE Plasma (SDDM) install, as your normal user:
     sh setup.sh
     sudo reboot
 
+## Install GNOME apps
+
+The apps scripts are included in this repo. After `setup.sh`, install the default GNOME apps:
+
+    sh apps-default.sh
+
+Or install the full GNOME app set (excluding `gnome-calendar` because of a current Artix `geocode-glib` conflict):
+
+    sh apps-full.sh
+
 ## What needed fixing
 
 | Symptom | Cause | Fix |
