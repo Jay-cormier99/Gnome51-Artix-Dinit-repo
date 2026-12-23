@@ -38,10 +38,19 @@ fi
 
 sudo pacman -S --needed gdm
 
-# GDM without userdb needs these accounts to exist
+# GDM greeter accounts need individual writable homes under /var/lib/gdm.
+# GDM 51 resets /var/lib/gdm itself; a shared home breaks dconf settings.
+sudo mkdir -p /var/lib/gdm
 for u in gdm-greeter gdm-greeter-2 gdm-greeter-3 gdm-greeter-4; do
-    id "$u" >/dev/null 2>&1 ||
-        sudo useradd -r -g gdm -M -d /var/lib/gdm -s /usr/bin/nologin "$u"
+    home="/var/lib/gdm/$u"
+    if id "$u" >/dev/null 2>&1; then
+        sudo usermod -d "$home" "$u"
+    else
+        sudo useradd -r -g gdm -M -d "$home" -s /usr/bin/nologin "$u"
+    fi
+    sudo mkdir -p "$home"
+    sudo chown "$u":gdm "$home"
+    sudo chmod 755 "$home"
 done
 
 # Settings and Files must start inside the login session (Settings will not unlock otherwise)
