@@ -72,4 +72,9 @@ sudo dinitctl --offline disable sddm || true
 sudo pacman -S --needed gdm-dinit
 [ -e /etc/dinit.d/boot.d/gdm ] || sudo dinitctl --offline enable gdm
 
+# Essential GNOME support packages
+sudo pacman -S --needed \
+  gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-afc gvfs-dnssd gvfs-nfs gvfs-onedrive gvfs-wsdd \
+  gst-thumbnailers gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs-gtk
+
 echo "Done. Reboot."
