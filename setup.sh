@@ -44,11 +44,13 @@ for u in gdm-greeter gdm-greeter-2 gdm-greeter-3 gdm-greeter-4; do
         sudo useradd -r -g gdm -M -d /var/lib/gdm -s /usr/bin/nologin "$u"
 done
 
-# Settings must start inside the login session, or Unlock does nothing
-app=org.gnome.Settings.desktop
+# Settings and Files must start inside the login session (Settings will not unlock otherwise)
 mkdir -p "$HOME/.local/share/applications"
-sed 's/^DBusActivatable=true/DBusActivatable=false/' "/usr/share/applications/$app" \
-    > "$HOME/.local/share/applications/$app"
+for app in org.gnome.Settings.desktop org.gnome.Nautilus.desktop; do
+    [ -f "/usr/share/applications/$app" ] || continue
+    sed 's/^DBusActivatable=true/DBusActivatable=false/' "/usr/share/applications/$app" \
+        > "$HOME/.local/share/applications/$app"
+done
 
 # Swap display managers at next boot only
 sudo dinitctl --offline disable sddm || true
