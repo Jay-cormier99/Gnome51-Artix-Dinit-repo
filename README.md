@@ -30,7 +30,8 @@ accepting an upgrade, then rerun setup.sh.
 
 Login, logout, restart, lock/unlock, user unlock, Files, screen sharing.
 VM limits: no Wi-Fi or Bluetooth hardware, camera fails.
-Not reported: shutdown, suspend.
+Also verified: shutdown, and suspend/resume (s2idle), which returns to the lock screen.
+In a virt-manager VM, wake it with the Send Key menu. A power-key event suspends it again.
 
 ## Back to SDDM (from a TTY)
 
