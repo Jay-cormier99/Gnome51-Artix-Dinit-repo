@@ -52,6 +52,12 @@ for app in org.gnome.Settings.desktop org.gnome.Nautilus.desktop; do
         > "$HOME/.local/share/applications/$app"
 done
 
+# The GTK4 stylesheet from the Plasma setup overrides dark mode and accent colours
+css="$HOME/.config/gtk-4.0/gtk.css"
+if [ -f "$css" ] && grep -q 'GTK NAMED COLORS' "$css"; then
+    mv "$css" "$css.kde"
+fi
+
 # Swap display managers at next boot only
 sudo dinitctl --offline disable sddm || true
 sudo pacman -S --needed gdm-dinit

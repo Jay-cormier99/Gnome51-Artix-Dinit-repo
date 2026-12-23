@@ -14,6 +14,7 @@ Replayed on a fresh clone on 2026-12-22: setup.sh ran cleanly and the reboot cam
 | Settings > Users will not unlock | Settings D-Bus-activated outside the session | DBusActivatable=false override (also applied to Files) |
 | No screen lock under SDDM | GNOME Shell locks only with GDM | use GDM |
 | Settings > Apps: "Unable to List Apps" | optional dependency not installed | malcontent |
+| Dark mode and accent colours do nothing | ~/.config/gtk-4.0/gtk.css from the Plasma setup | rename it to gtk.css.kde |
 | gdm conflicts with the helper | packaging | repackage without the conflict |
 | GDM: greeter "not preallocated" | GDM has no userdb | create gdm-greeter accounts |
 
@@ -21,6 +22,8 @@ Replayed on a fresh clone on 2026-12-22: setup.sh ran cleanly and the reboot cam
 
 With Plasma still installed, "show in folder" requests (for example from Firefox) open Dolphin, started by
 D-Bus outside the login session.
+
+After logging into Plasma again, check whether gtk.css has come back.
 
 ## Maintenance
 
