@@ -13,6 +13,7 @@ Replayed on a fresh clone on 2026-12-22: setup.sh ran cleanly and the reboot cam
 | Daemons get DISPLAY=:0 | start script takes root's X socket | require a socket the user owns |
 | Settings > Users will not unlock | Settings D-Bus-activated outside the session | DBusActivatable=false override (also applied to Files) |
 | No screen lock under SDDM | GNOME Shell locks only with GDM | use GDM |
+| Settings > Apps: "Unable to List Apps" | optional dependency not installed | malcontent |
 | gdm conflicts with the helper | packaging | repackage without the conflict |
 | GDM: greeter "not preallocated" | GDM has no userdb | create gdm-greeter accounts |
 
@@ -29,7 +30,7 @@ accepting an upgrade, then rerun setup.sh.
 ## Verified
 
 Login, logout, restart, lock/unlock, user unlock, Files, screen sharing.
-VM limits: no Wi-Fi or Bluetooth hardware, camera fails.
+VM limits: no Wi-Fi or Bluetooth hardware, camera fails, pointer speed has no effect (virtual tablet).
 Also verified: shutdown, and suspend/resume (s2idle), which returns to the lock screen.
 In a virt-manager VM, wake it with the Send Key menu. A power-key event suspends it again.
 

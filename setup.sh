@@ -4,7 +4,7 @@
 set -eu
 [ "$(id -u)" -ne 0 ] || { echo "Run as your normal user." >&2; exit 1; }
 
-sudo pacman -S --needed base-devel gnome-shell gnome-session gnome-settings-daemon gnome-control-center
+sudo pacman -S --needed base-devel gnome-shell gnome-session gnome-settings-daemon gnome-control-center malcontent
 
 # Session helper, repackaged: no gdm conflict, DISPLAY fix built in
 pkg=gnome-session-sysvinit
