@@ -5,25 +5,6 @@ Updated 2026-12-22. Working in a VM: GDM at boot, GNOME Wayland login, lock and 
 Start: Artix dinit + KDE Plasma with SDDM, fully updated. Clone the VM, then `sh setup.sh` and reboot.
 Replayed on a fresh clone on 2026-12-22: setup.sh ran cleanly and the reboot came up in GDM.
 
-## Install
-
-On a fresh Artix dinit + KDE Plasma (SDDM) install, as your normal user:
-
-    sudo pacman -S --needed git
-    git clone https://github.com/Jay-cormier99/Gnome51-Artix-Dinit-repo
-    cd Gnome51-Artix-Dinit-repo
-    sh setup.sh
-    sudo reboot
-
-## Install
-
-On a fresh Artix dinit + KDE Plasma (SDDM) install, as your normal user:
-
-    sudo pacman -S --needed git
-    git clone https://github.com/Jay-cormier99/Gnome51-Artix-Dinit-repo
-    cd Gnome51-Artix-Dinit-repo
-    sh setup.sh
-    sudo reboot
 
 ## Install
 
@@ -63,8 +44,6 @@ accepting an upgrade, then rerun setup.sh.
 ## Verified
 
 Login, logout, restart, lock/unlock, user unlock, Files, screen sharing.
-Create, switch to and delete a second user. Full replay from this repo on a fresh clone passed.
-Create, switch to and delete a second user. Full replay from this repo on a fresh clone passed.
 Create, switch to and delete a second user. Full replay from this repo on a fresh clone passed.
 VM limits: no Wi-Fi or Bluetooth hardware, camera fails, pointer speed has no effect (virtual tablet).
 Also verified: shutdown, and suspend/resume (s2idle), which returns to the lock screen.
