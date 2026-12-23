@@ -18,7 +18,7 @@ On a fresh Artix dinit + KDE Plasma (SDDM) install, as your normal user:
 
 ## Install GNOME apps
 
-The apps scripts are included in this repo. After `setup.sh`, install the default GNOME apps:
+The apps scripts are included in this repo. From the repo directory, after `setup.sh`, install the default GNOME apps:
 
     sh apps-default.sh
 
