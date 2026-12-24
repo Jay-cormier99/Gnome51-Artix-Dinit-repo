@@ -75,6 +75,6 @@ sudo pacman -S --needed gdm-dinit
 # Essential GNOME support packages
 sudo pacman -S --needed \
   gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-afc gvfs-dnssd gvfs-nfs gvfs-onedrive gvfs-wsdd \
-  gst-thumbnailers gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs-gtk
+  gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs-gtk
 
 echo "Done. Reboot."
