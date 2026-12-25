@@ -64,6 +64,9 @@ After logging into Plasma again, check whether gtk.css has come back.
 A newer gnome-session-sysvinit from the repos would bring back the gdm conflict. Check before
 accepting an upgrade, then rerun setup.sh.
 
+# GNOME 51 hides Log Out on single-user, single-session (base) installs
+gsettings set org.gnome.shell always-show-log-out true
+
 ## Verified
 
 Login, logout, restart, lock/unlock, user unlock, Files, screen sharing.
