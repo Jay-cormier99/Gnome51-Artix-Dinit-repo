@@ -1,6 +1,6 @@
 # GNOME 51 on Artix (dinit)
 
-Updated 2026-12-25. Working in a VM and bare metal (ThinkPad T14 Gen2: GDM at boot, GNOME Wayland login, lock and unlock logout and login.
+Updated 2026-12-25. Working in a VM and bare metal (ThinkPad T14 Gen2): GDM at boot, GNOME Wayland login, lock and unlock logout and login.
 On bare metal, (Thinkpad T14 Gen2) bluetooth and wifi work.
 
 Start: Artix dinit + KDE Plasma with SDDM, fully updated. Clone the VM, then `sh setup.sh` and reboot.
