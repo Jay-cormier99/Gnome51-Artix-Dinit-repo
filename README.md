@@ -1,9 +1,9 @@
 # GNOME 51 on Artix (dinit)
 
-Updated 2026-12-22. Working in a VM: GDM at boot, GNOME Wayland login, lock and unlock.
+Updated 2026-12-25. Working in a VM: GDM at boot, GNOME Wayland login, lock and unlock.
 
 Start: Artix dinit + KDE Plasma with SDDM, fully updated. Clone the VM, then `sh setup.sh` and reboot.
-Replayed on a fresh clone on 2026-12-22: setup.sh ran cleanly and the reboot came up in GDM.
+Replayed on a fresh clone on 2026-12-25: setup.sh ran cleanly and the reboot came up in GDM.
 
 
 ## Install
@@ -68,4 +68,4 @@ In a virt-manager VM, wake it with the Send Key menu. A power-key event suspends
 
 ## Next
 
-Full feature checks on the replayed clone, then dinit user services for what gnome-session-start launches, then graninit.
+Full feature checks on the replayed clone, then dinit user services for what gnome-session-start launches.
