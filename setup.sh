@@ -79,4 +79,6 @@ sudo pacman -S --needed \
   gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-afc gvfs-dnssd gvfs-nfs gvfs-onedrive gvfs-wsdd \
   gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs-gtk
 
+xdg-user-dirs-update
+
 echo "Done. Reboot."
