@@ -79,6 +79,18 @@ sudo pacman -S --needed \
   gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-afc gvfs-dnssd gvfs-nfs gvfs-onedrive gvfs-wsdd \
   gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs-gtk
 
+# Initialize user directories for the account running this script
 xdg-user-dirs-update
+
+# Also initialize them for each user at their first GNOME login
+sudo install -d /etc/xdg/autostart
+sudo tee /etc/xdg/autostart/xdg-user-dirs-update.desktop >/dev/null <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Initialize user directories
+Exec=xdg-user-dirs-update
+Terminal=false
+NoDisplay=true
+EOF
 
 echo "Done. Reboot."
