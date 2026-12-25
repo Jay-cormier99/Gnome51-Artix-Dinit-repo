@@ -67,9 +67,6 @@ if [ -f "$css" ] && grep -q 'GTK NAMED COLORS' "$css"; then
     mv "$css" "$css.kde"
 fi
 
-# GNOME 51 hides Log Out on single-user, single-session (base) installs
-gsettings set org.gnome.shell always-show-log-out true
-
 # Swap display managers at next boot only
 sudo dinitctl --offline disable sddm || true
 sudo pacman -S --needed gdm-dinit
