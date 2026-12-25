@@ -2,6 +2,7 @@
 # GNOME 51 + GDM on Artix (dinit). Start from KDE Plasma + SDDM.
 # Run as your normal user. Reboot when it finishes.
 set -eu
+trap 'rm -rf "${build:-}"' EXIT
 [ "$(id -u)" -ne 0 ] || { echo "Run as your normal user." >&2; exit 1; }
 
 sudo pacman -S --needed base-devel gnome-shell gnome-session gnome-settings-daemon gnome-control-center malcontent
