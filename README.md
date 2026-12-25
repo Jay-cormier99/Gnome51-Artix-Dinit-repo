@@ -10,6 +10,7 @@ Also now working on Base.
 Start: Artix dinit base, fully updated. Clone the VM, then `sh setup.sh` and reboot.
 Audio need firmware and audio stack installed.
 https://github.com/Jay-cormier99/Artix-Dinit-Audio
+
 Replayed on a fresh clone on 2026-12-25: setup.sh ran cleanly and the reboot came up in GDM.
 
 
