@@ -1,9 +1,17 @@
 # GNOME 51 on Artix (dinit)
 
-Updated 2026-12-25. Working in a VM: GDM at boot, GNOME Wayland login, lock and unlock.
+Updated 2026-12-25. Working in a VM and bare metal (ThinkPad T14 Gen2: GDM at boot, GNOME Wayland login, lock and unlock logout and login.
+On bare metal, (Thinkpad T14 Gen2) bluetooth and wifi work.
 
 Start: Artix dinit + KDE Plasma with SDDM, fully updated. Clone the VM, then `sh setup.sh` and reboot.
 Replayed on a fresh clone on 2026-12-25: setup.sh ran cleanly and the reboot came up in GDM.
+
+Also now working on Base.
+Start: Artix dinit base, fully updated. Clone the VM, then `sh setup.sh` and reboot.
+Audio need firmware and audio stack installed.
+https://github.com/Jay-cormier99/Artix-Dinit-Audio
+Replayed on a fresh clone on 2026-12-25: setup.sh ran cleanly and the reboot came up in GDM.
+
 
 
 ## Install
