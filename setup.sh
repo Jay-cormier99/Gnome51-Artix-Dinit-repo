@@ -67,6 +67,8 @@ if [ -f "$css" ] && grep -q 'GTK NAMED COLORS' "$css"; then
     mv "$css" "$css.kde"
 fi
 
+dbus-run-session -- gsettings set org.gnome.shell always-show-log-out true
+
 # Swap display managers at next boot only
 sudo dinitctl --offline disable sddm || true
 sudo pacman -S --needed gdm-dinit
