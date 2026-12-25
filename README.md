@@ -26,6 +26,12 @@ Or install the full GNOME app set (excluding `gnome-calendar` because of a curre
 
     sh apps-full.sh
 
+On base Artix Dinit + Gnome51, the logout option is hidden by default on Gnome51.
+To enable it, run this command.
+
+    gsettings set org.gnome.shell always-show-log-out true
+
+
 ## What needed fixing
 
 | Symptom | Cause | Fix |
