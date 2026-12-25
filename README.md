@@ -74,11 +74,15 @@ In a virt-manager VM, wake it with the Send Key menu. A power-key event suspends
 
 ## Back to SDDM (from a TTY)
 
+Note: on the Plasma overlay you can just pick Plasma from the GDM session
+menu at the login screen — this only applies if you want SDDM specifically.
+Not applicable to base installs (no Plasma or SDDM).
+
     sudo dinitctl --offline disable gdm
     sudo pacman -S sddm-dinit
     sudo dinitctl --offline enable sddm
     sudo reboot
-
+    
 ## Next
 
 Full feature checks on the replayed clone, then dinit user services for what gnome-session-start launches.
