@@ -20,10 +20,12 @@ On a fresh Artix dinit + KDE Plasma (SDDM) install, as your normal user:
 
 The apps scripts are included in this repo. From the repo directory, after `setup.sh`, install the default GNOME apps:
 
+    cd Gnome51-Artix-Dinit-repo
     sh apps-default.sh
 
 Or install the full GNOME app set (excluding `gnome-calendar` because of a current Artix `geocode-glib` conflict):
 
+    cd Gnome51-Artix-Dinit-repo
     sh apps-full.sh
 
 On base Artix Dinit + Gnome51, the logout option is hidden by default if you have a single user.
