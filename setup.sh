@@ -83,7 +83,8 @@ sudo pacman -S --needed cups cups-filters cups-dinit avahi avahi-dinit
 # Essential GNOME support packages
 sudo pacman -S --needed \
   gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-afc gvfs-dnssd gvfs-nfs gvfs-onedrive gvfs-wsdd \
-  gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs xdg-user-dirs-gtk
+  gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs xdg-user-dirs-gtk \
+  esettingsd
 
 # Initialize user directories for the account running this script
 xdg-user-dirs-update
