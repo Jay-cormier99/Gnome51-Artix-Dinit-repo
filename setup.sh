@@ -1,60 +1,27 @@
 #!/bin/sh
-# GNOME 51 + GDM on Artix (dinit). Start from KDE Plasma + SDDM.
-# Run as your normal user. Reboot when it finishes.
+# GNOME + GDM on Artix (dinit), using ilikehamradio's signed packages.
+# Start from KDE Plasma + SDDM. Run as your normal user. Reboot when it finishes.
 set -eu
-trap 'rm -rf "${build:-}"' EXIT
 [ "$(id -u)" -ne 0 ] || { echo "Run as your normal user." >&2; exit 1; }
 
-sudo pacman -S --needed base-devel gnome-shell gnome-session gnome-settings-daemon gnome-control-center malcontent
+# Trust ilikehamradio's repository key. Verify the fingerprint independently.
+curl -fsSL https://raw.githubusercontent.com/ilikehamradio/gnome-artix-packages/master/gnome-artix.asc -o /tmp/gnome-artix.asc
+sudo pacman-key --add /tmp/gnome-artix.asc
+sudo pacman-key --lsign-key 95344B0F9B714C4C41178FCCC43771DEC5DBD0EF
+rm -f /tmp/gnome-artix.asc
 
-# Session helper, repackaged: no gdm conflict, DISPLAY fix built in
-pkg=gnome-session-sysvinit
-v=$(pacman -Si $pkg | awk '/^Version/{print $3}')
-if [ "$(pacman -Q $pkg 2>/dev/null)" != "$pkg $v.1" ]; then
-    sudo pacman -Sw $pkg
-    build=$(mktemp -d)
-    cp "/var/cache/pacman/pkg/$pkg-$v-x86_64.pkg.tar.zst" "$build/"
-    cat > "$build/PKGBUILD" <<PKG
-pkgname=$pkg
-pkgver=${v%-*}
-pkgrel=${v##*-}.1
-arch=(x86_64)
-license=(GPL-2.0-or-later)
-depends=(bash libgcc elogind glib2)
-provides=(gnome-session-leader)
-source=($pkg-$v-x86_64.pkg.tar.zst)
-sha256sums=(SKIP)
-options=(!strip)
-PKG
-    cat >> "$build/PKGBUILD" <<'PKG'
-package() {
-    cp -a "$srcdir/usr" "$pkgdir/"
-    f="$pkgdir/usr/lib/gnome-session-start"
-    sed -i 's|\[ -S "\$_f" \] && export DISPLAY=|[ -S "$_f" ] \&\& [ -O "$_f" ] \&\& export DISPLAY=|' "$f"
-    grep -qF '[ -O "$_f" ] && export DISPLAY=' "$f"
-}
-PKG
-    (cd "$build" && makepkg -si)
-fi
+# Add their repo above [system] so it takes precedence over Artix's same-named packages.
+[ -f /etc/pacman.conf.bak ] || sudo cp /etc/pacman.conf /etc/pacman.conf.bak
+grep -q '^\[gnome-artix\]' /etc/pacman.conf || \
+  sudo sed -i '/^\[system\]$/i [gnome-artix]\nSigLevel = Required\nServer = https://github.com/ilikehamradio/gnome-artix-packages/releases/download/stable' /etc/pacman.conf
 
-sudo pacman -S --needed gdm
+# Install GNOME, GDM, the session leader, and GDM support from that repo.
+# This replaces the old gnome-session-sysvinit repack and manual greeter accounts.
+# Note: a full system upgrade; GNOME major upgrades may wait for ilikehamradio builds.
+sudo pacman -Syu --needed gnome gdm gdm-dinit gdm-artix-support
 
-# GDM greeter accounts need individual writable homes under /var/lib/gdm.
-# GDM 51 resets /var/lib/gdm itself; a shared home breaks dconf settings.
-sudo mkdir -p /var/lib/gdm
-for u in gdm-greeter gdm-greeter-2 gdm-greeter-3 gdm-greeter-4; do
-    home="/var/lib/gdm/$u"
-    if id "$u" >/dev/null 2>&1; then
-        sudo usermod -d "$home" "$u"
-    else
-        sudo useradd -r -g gdm -M -d "$home" -s /usr/bin/nologin "$u"
-    fi
-    sudo mkdir -p "$home"
-    sudo chown "$u":gdm "$home"
-    sudo chmod 755 "$home"
-done
-
-# Settings and Files must start inside the login session (Settings will not unlock otherwise)
+# Settings and Files must start inside the login session (Settings will not unlock otherwise).
+# Review after replay: gdm-artix-support's session bus may make these redundant.
 mkdir -p "$HOME/.local/share/applications"
 for app in org.gnome.Settings.desktop org.gnome.Nautilus.desktop; do
     [ -f "/usr/share/applications/$app" ] || continue
@@ -72,7 +39,6 @@ dbus-run-session -- gsettings set org.gnome.shell always-show-log-out true
 
 # Swap display managers at next boot only
 sudo dinitctl --offline disable sddm || true
-sudo pacman -S --needed gdm-dinit
 [ -e /etc/dinit.d/boot.d/gdm ] || sudo dinitctl --offline enable gdm
 
 # Printing / discovery
@@ -85,6 +51,20 @@ sudo pacman -S --needed \
   gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-afc gvfs-dnssd gvfs-nfs gvfs-onedrive gvfs-wsdd \
   gnome-keyring gnome-menus xdg-desktop-portal-gnome xdg-user-dirs xdg-user-dirs-gtk \
   esettingsd
+
+# Audio stack (PipeWire + WirePlumber)
+sudo pacman -S --needed \
+  pipewire pipewire-alsa pipewire-pulse \
+  pipewire-dinit pipewire-pulse-dinit \
+  wireplumber wireplumber-dinit
+# Optional for newer hardware:
+# sudo pacman -S --needed sof-firmware
+
+# Extra locales for GNOME's region list (Artix defaults to en_US only).
+locale -a | grep -q '^en_GB\.utf8$' || sudo localedef -i en_GB -f UTF-8 en_GB.UTF-8
+locale -a | grep -q '^fr_FR\.utf8$' || sudo localedef -i fr_FR -f UTF-8 fr_FR.UTF-8
+locale -a | grep -q '^en_CA\.utf8$' || sudo localedef -i en_CA -f UTF-8 en_CA.UTF-8
+locale -a | grep -q '^fr_CA\.utf8$' || sudo localedef -i fr_CA -f UTF-8 fr_CA.UTF-8
 
 # Initialize user directories for the account running this script
 xdg-user-dirs-update
