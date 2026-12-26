@@ -18,7 +18,7 @@ grep -q '^\[gnome-artix\]' /etc/pacman.conf || \
 # Install GNOME, GDM, the session leader, and GDM support from that repo.
 # This replaces the old gnome-session-sysvinit repack and manual greeter accounts.
 # Note: a full system upgrade; GNOME major upgrades may wait for ilikehamradio builds.
-sudo pacman -Syu --needed gnome gdm gdm-dinit gdm-artix-support
+sudo pacman -Sy --needed gnome gdm gdm-dinit gdm-artix-support
 
 # Settings and Files must start inside the login session (Settings will not unlock otherwise).
 # Review after replay: gdm-artix-support's session bus may make these redundant.
