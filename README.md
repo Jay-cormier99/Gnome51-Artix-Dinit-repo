@@ -9,9 +9,6 @@ Replayed on a fresh clone on 2026-12-25: setup.sh ran cleanly and the reboot cam
 Also now working on Base.
 Start: Artix dinit base, fully updated. Clone the VM, then `sh setup.sh` and reboot.
 
-Audio need firmware and audio stack installed.
-https://github.com/Jay-cormier99/Artix-Dinit-Audio
-
 Replayed on a fresh clone on 2026-12-25: setup.sh ran cleanly and the reboot came up in GDM.
 
 
@@ -25,19 +22,6 @@ On a fresh Artix dinit + KDE Plasma (SDDM) install, as your normal user:
     cd Gnome51-Artix-Dinit-repo
     sh setup.sh
     sudo reboot
-
-## Install GNOME apps
-
-The apps scripts are included in this repo. From the repo directory, after `setup.sh`, install the default GNOME apps:
-
-    cd Gnome51-Artix-Dinit-repo
-    sh apps-default.sh
-
-Or install the full GNOME app set (excluding `gnome-calendar` because of a current Artix `geocode-glib` conflict):
-
-    cd Gnome51-Artix-Dinit-repo
-    sh apps-full.sh
-
 
 ## What needed fixing
 
@@ -60,12 +44,6 @@ D-Bus outside the login session.
 After logging into Plasma again, check whether gtk.css has come back.
 
 ## Maintenance
-
-A newer gnome-session-sysvinit from the repos would bring back the gdm conflict. Check before
-accepting an upgrade, then rerun setup.sh.
-
-## GNOME 51 hides Log Out on single-user, single-session (base) installs
-    gsettings set org.gnome.shell always-show-log-out true
 
 ## Verified
 
