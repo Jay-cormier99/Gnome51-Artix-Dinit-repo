@@ -18,7 +18,19 @@ grep -q '^\[gnome-artix\]' /etc/pacman.conf || \
 # Install GNOME, GDM, the session leader, and GDM support from that repo.
 # This replaces the old gnome-session-sysvinit repack and manual greeter accounts.
 # Note: a full system upgrade; GNOME major upgrades may wait for ilikehamradio builds.
-sudo pacman -Sy --needed gnome gdm gdm-dinit gdm-artix-support
+
+sudo pacman -Sy
+
+# Resolve the Artix geocode-glib transition before installing GNOME.
+if pacman -Q | grep -q '^geocode-glib-2 '; then
+  sudo pacman -Rdd geocode-glib-2
+fi
+if pacman -Q | grep -q '^geocode-glib-common '; then
+  sudo pacman -Rdd geocode-glib-common
+fi
+sudo pacman -S --needed geocode-glib
+
+sudo pacman -S --needed gnome gdm gdm-dinit gdm-artix-support
 
 # Settings and Files must start inside the login session (Settings will not unlock otherwise).
 # Review after replay: gdm-artix-support's session bus may make these redundant.
