@@ -75,6 +75,11 @@ sudo dinitctl --offline disable sddm || true
 sudo pacman -S --needed gdm-dinit
 [ -e /etc/dinit.d/boot.d/gdm ] || sudo dinitctl --offline enable gdm
 
+# Printing / discovery
+sudo pacman -S --needed cups cups-filters cups-dinit avahi avahi-dinit
+[ -e /etc/dinit.d/boot.d/cupsd ] || sudo dinitctl --offline enable cupsd
+[ -e /etc/dinit.d/boot.d/avahi-daemon ] || sudo dinitctl --offline enable avahi-daemon
+
 # Essential GNOME support packages
 sudo pacman -S --needed \
   gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-afc gvfs-dnssd gvfs-nfs gvfs-onedrive gvfs-wsdd \
